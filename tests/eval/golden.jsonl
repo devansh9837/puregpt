@@ -1,0 +1,7 @@
+// JSONL golden Q&A set used by scripts/evaluate.py.
+// Each line: {"question": "...", "expected_sources": ["..."], "reference_answer": "..."}
+// Lines starting with `//` are ignored. Replace these samples with questions
+// matched to YOUR ingested corpus.
+{"question": "How do I download a dataset?", "expected_sources": ["docs/export.md"], "reference_answer": "Use the /export endpoint; it runs on Spark and produces Parquet files in S3."}
+{"question": "What is the payments batching schedule?", "expected_sources": ["docs/payments.md"], "reference_answer": "Payments are processed nightly via the PaymentBatch job."}
+{"question": "How long is an auth token valid?", "expected_sources": ["docs/auth.md"], "reference_answer": "Access tokens expire after 15 minutes; refresh tokens last 24 hours."}

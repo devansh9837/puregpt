@@ -1,0 +1,37 @@
+# =============================================================================
+# PureGPT runtime dependencies.
+# Lower-bound ranges chosen for compatibility across Python 3.10–3.13.
+# Dev / test / eval deps live in pyproject.toml under [project.optional-dependencies].
+# =============================================================================
+
+# --- Web framework ----------------------------------------------------------
+fastapi>=0.115,<0.117
+uvicorn[standard]>=0.34,<0.36
+pydantic>=2.10,<3.0
+pydantic-settings>=2.7,<3.0
+python-dotenv>=1.0,<2.0
+requests>=2.32,<3.0
+
+# --- LLM orchestration & loaders -------------------------------------------
+langchain>=0.3.13,<0.4
+langchain-community>=0.3.13,<0.4
+langchain-core>=0.3.28,<0.4
+
+# --- Vector store & embeddings ---------------------------------------------
+chromadb>=0.5.20,<0.7
+sentence-transformers>=3.3,<4.0
+huggingface_hub>=0.27,<1.0
+rank-bm25>=0.2.2,<0.3
+
+# --- Document loaders -------------------------------------------------------
+atlassian-python-api>=3.41,<4.0
+beautifulsoup4>=4.12,<5.0
+unstructured>=0.16.19,<0.19
+markdown>=3.7,<4.0
+python-frontmatter>=1.1,<2.0
+
+# --- LLM client -------------------------------------------------------------
+ollama>=0.4,<1.0
+
+# --- UI ---------------------------------------------------------------------
+streamlit>=1.40,<2.0

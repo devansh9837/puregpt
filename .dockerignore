@@ -1,0 +1,58 @@
+# ---- VCS / IDE -------------------------------------------------------------
+.git
+.gitignore
+.vscode/
+.idea/
+.github/
+
+# ---- Python ----------------------------------------------------------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.Python
+build/
+dist/
+.eggs/
+
+# ---- Virtualenvs -----------------------------------------------------------
+.venv/
+venv/
+env/
+ENV/
+
+# ---- Secrets (never bake into images) --------------------------------------
+.env
+.env.*
+!.env.example
+
+# ---- Persisted data --------------------------------------------------------
+data/vector_db/
+data/markdown_docs/*
+!data/markdown_docs/.gitkeep
+data/html/
+
+# ---- Tests / coverage ------------------------------------------------------
+tests/
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+.mypy_cache/
+.ruff_cache/
+
+# ---- Docs / repo-level files not needed in the image -----------------------
+docs/
+*.md
+!README.md
+CONTRIBUTING.md
+LICENSE
+.pre-commit-config.yaml
+pyproject.toml
+
+# ---- Misc ------------------------------------------------------------------
+*.log
+*.db
+.DS_Store
+Thumbs.db

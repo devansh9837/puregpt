@@ -1,0 +1,138 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "puregpt"
+version = "0.1.0"
+description = "Private, source-cited RAG framework for any document corpus."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Devansh Agarwal" }]
+keywords = ["rag", "llm", "ollama", "chromadb", "langchain", "fastapi", "private-ai"]
+
+dependencies = [
+    "fastapi>=0.115,<0.117",
+    "uvicorn[standard]>=0.34,<0.36",
+    "pydantic>=2.10,<3.0",
+    "pydantic-settings>=2.7,<3.0",
+    "python-dotenv>=1.0,<2.0",
+    "requests>=2.32,<3.0",
+    "langchain>=0.3.13,<0.4",
+    "langchain-community>=0.3.13,<0.4",
+    "langchain-core>=0.3.28,<0.4",
+    "chromadb>=0.5.20,<0.7",
+    "sentence-transformers>=3.3,<4.0",
+    "huggingface_hub>=0.27,<1.0",
+    "rank-bm25>=0.2.2,<0.3",
+    "atlassian-python-api>=3.41,<4.0",
+    "beautifulsoup4>=4.12,<5.0",
+    "unstructured>=0.16.19,<0.19",
+    "markdown>=3.7,<4.0",
+    "python-frontmatter>=1.1,<2.0",
+    "ollama>=0.4,<1.0",
+    "streamlit>=1.40,<2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3,<10",
+    "pytest-asyncio>=0.25,<2.0",
+    "pytest-cov>=6.0,<8.0",
+    "httpx>=0.28,<1.0",
+    "ruff>=0.8,<1.0",
+    "mypy>=1.14,<2.0",
+    "pre-commit>=4.0,<5.0",
+]
+eval = [
+    "ragas>=0.2,<1.0",
+    "datasets>=3.0,<5.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/your-handle/puregpt"
+Issues = "https://github.com/your-handle/puregpt/issues"
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+# ---- ruff -----------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["data", ".venv", "venv"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # bugbear
+    "UP",  # pyupgrade
+    "SIM", # simplify
+    "RUF", # ruff-specific
+    "C4",  # comprehensions
+]
+ignore = [
+    "E501",  # line too long — handled by formatter
+    "B008",  # do not perform calls in argument defaults (FastAPI Depends)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["B011", "S101"]
+
+[tool.ruff.format]
+quote-style = "double"
+
+# ---- mypy -----------------------------------------------------------------
+[tool.mypy]
+python_version = "3.10"
+warn_unused_ignores = true
+warn_redundant_casts = true
+ignore_missing_imports = true
+no_implicit_optional = true
+disallow_untyped_defs = false
+check_untyped_defs = true
+exclude = ["build", "dist", ".venv", "venv", "data"]
+
+# ChromaDB's typed API uses TypedDicts (`QueryResult`, `IncludeEnum`) that
+# leak through every call site; silence those specific error codes in the
+# two thin wrappers that talk to Chroma directly.
+[[tool.mypy.overrides]]
+module = ["app.core.vector_store", "app.core.retriever"]
+disable_error_code = ["arg-type", "attr-defined", "list-item"]
+
+# ---- pytest ---------------------------------------------------------------
+[tool.pytest.ini_options]
+minversion = "8.0"
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = [
+    "-ra",
+    "--strict-markers",
+    "--tb=short",
+    "--cov=app",
+    "--cov-report=term-missing",
+    "--cov-report=xml",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::PendingDeprecationWarning",
+]
+
+# ---- coverage -------------------------------------------------------------
+[tool.coverage.run]
+branch = true
+source = ["app"]
+omit = ["app/data_ingestion/test.py"]
+
+[tool.coverage.report]
+fail_under = 45
+show_missing = true
+skip_covered = false
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]
